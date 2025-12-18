@@ -4,7 +4,7 @@ export const pizzaData = [
     name: 'Margherita',
     ingredients: ['Tomato', 'Mozzarella', 'Basil'],
     price: 1200,
-    image: 'https://images.pexels.com/photos/1049626/pexels-photo-1049626.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+    image: 'https://ca.ooni.com/cdn/shop/articles/20220211142645-margherita-9920.jpg?v=1737367039&width=1080',
     description: 'The classic pizza from Naples with San Marzano tomatoes, fresh mozzarella, and basil. Simple yet delicious.',
   },
   {
@@ -28,7 +28,7 @@ export const pizzaData = [
     name: 'Vegetale',
     ingredients: ['Tomato', 'Mozzarella', 'Bell Peppers', 'Onions', 'Mushrooms'],
     price: 1300,
-    image: 'https://images.pexels.com/photos/1146760/pexels-photo-1146760.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqTE1oP4MMjbf21YzVofGgzsokq6U6FFxYUg&s',
     description: 'A vegetarian delight loaded with fresh bell peppers, onions, and mushrooms on a tomato and cheese base.'
   },
   {
@@ -44,7 +44,7 @@ export const pizzaData = [
     name: 'Napoli',
     ingredients: ['Tomato', 'Mozzarella', 'Fresh Tomato', 'Basil'],
     price: 1600,
-    image: 'https://images.pexels.com/photos/1146760/pexels-photo-1146760.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+    image: 'https://recipecontent.fooby.ch/14309_3-2_1920-1280.jpg',
     description: 'A tribute to Naples featuring layers of fresh tomatoes on a tomato and mozzarella base with aromatic basil.'
   },
   {

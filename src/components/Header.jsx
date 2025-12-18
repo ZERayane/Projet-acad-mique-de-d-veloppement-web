@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
@@ -7,12 +7,36 @@ const Header = () => {
   const { cartItems } = useCart();
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
 
   const totalItems = cartItems.reduce((total, item) => total + item.quantity, 0);
 
+  useEffect(() => {
+    const searchParams = new URLSearchParams(location.search);
+    const queryFromUrl = searchParams.get('search') || '';
+    if (queryFromUrl !== searchQuery) {
+      setSearchQuery(queryFromUrl);
+    }
+  }, [location.search]);
+
+  const updateSearch = (nextQuery) => {
+    const trimmed = nextQuery.trim();
+    if (!trimmed) {
+      navigate('/', { replace: true });
+      return;
+    }
+    navigate(`/?search=${encodeURIComponent(trimmed)}`, { replace: true });
+  };
+
+  const handleChange = (e) => {
+    const nextQuery = e.target.value;
+    setSearchQuery(nextQuery);
+    updateSearch(nextQuery);
+  };
+
   const handleSearch = (e) => {
     e.preventDefault();
-    navigate(`/?search=${encodeURIComponent(searchQuery)}`);
+    updateSearch(searchQuery);
   };
 
   return (
@@ -27,7 +51,7 @@ const Header = () => {
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={handleChange}
               placeholder="Search order :"
               className="w-full py-2 px-4 pr-10 rounded-full border-none focus:ring-2 focus:ring-yellow-500 focus:outline-none"
             />

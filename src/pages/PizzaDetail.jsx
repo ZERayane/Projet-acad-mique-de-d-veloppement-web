@@ -6,7 +6,6 @@ import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import Comments from '../components/Comments';
 
-// Initial comments for demonstration
 const initialCommentsData = {
   1: [
     {
@@ -44,7 +43,6 @@ const PizzaDetail = () => {
   const [comments, setComments] = useState([]);
   const [quantity, setQuantity] = useState(1);
   
-  // Load comments from localStorage or use initial data
   useEffect(() => {
     const loadComments = () => {
       try {
@@ -52,7 +50,6 @@ const PizzaDetail = () => {
         if (storedComments) {
           return JSON.parse(storedComments);
         }
-        // If no stored comments, use initial data and save it
         localStorage.setItem('pizzaComments', JSON.stringify(initialCommentsData));
         return initialCommentsData;
       } catch (error) {
@@ -64,7 +61,6 @@ const PizzaDetail = () => {
     const commentsData = loadComments();
     setComments(commentsData[id] || []);
     
-    // Find the pizza by ID
     const foundPizza = pizzaData.find(p => p.id.toString() === id);
     setPizza(foundPizza);
     setLoading(false);
@@ -72,21 +68,17 @@ const PizzaDetail = () => {
   
   const addComment = (pizzaId, newComment) => {
     try {
-      // Get existing comments from localStorage
       const storedComments = localStorage.getItem('pizzaComments');
       const commentsData = storedComments ? JSON.parse(storedComments) : {};
       
-      // Update comments for this pizza
       const updatedPizzaComments = [...(commentsData[pizzaId] || []), newComment];
       const updatedComments = {
         ...commentsData,
         [pizzaId]: updatedPizzaComments
       };
       
-      // Save back to localStorage
       localStorage.setItem('pizzaComments', JSON.stringify(updatedComments));
       
-      // Update state
       setComments(updatedPizzaComments);
     } catch (error) {
       console.error('Error saving comment:', error);

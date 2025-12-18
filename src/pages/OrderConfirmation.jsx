@@ -6,7 +6,6 @@ const OrderConfirmation = () => {
   const [estimatedDelivery, setEstimatedDelivery] = useState('');
   
   useEffect(() => {
-    // Get current time and add 45-60 minutes for delivery estimate
     const now = new Date();
     const deliveryTime = new Date(now.getTime() + (Math.floor(Math.random() * 15) + 45) * 60000);
     setEstimatedDelivery(deliveryTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));

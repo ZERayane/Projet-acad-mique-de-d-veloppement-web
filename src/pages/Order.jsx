@@ -29,7 +29,6 @@ const Order = () => {
       [name]: type === 'checkbox' ? checked : value
     });
     
-    // Clear error for this field when user types
     if (errors[name]) {
       setErrors({
         ...errors,
@@ -85,9 +84,6 @@ const Order = () => {
       return;
     }
     
-    // In a real app, we would send the order to a server
-    // For now, we'll just simulate a successful order
-    
     const orderData = {
       items: cartItems,
       customer: customerInfo,
@@ -96,12 +92,10 @@ const Order = () => {
       date: new Date().toISOString()
     };
     
-    // Store order in localStorage for demonstration
     const orders = JSON.parse(localStorage.getItem('pizzaOrders') || '[]');
     orders.push(orderData);
     localStorage.setItem('pizzaOrders', JSON.stringify(orders));
     
-    // Clear the cart and navigate to confirmation
     clearCart();
     navigate('/order-confirmation');
   };
